@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Zero Build | Investor Briefing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Sage & Onyx -->
+    <!-- Application Structure Plan: A tabbed dashboard interface for a board-level presentation. This structure allows for focused discussion on each topic (Snapshot, Market, Model, etc.) without the distraction of a long scroll. It mirrors a formal presentation flow. The navigation is persistent, allowing directors to jump between sections easily. Key interactions are focused on data display within each tab, using charts and HTML tables to support the investment thesis. -->
+    <!-- Visualization & Content Choices: 1. Use of Funds: Donut chart remains the clearest way to show fund allocation (Goal: Inform/Proportions, Library: Chart.js). 2. Competitive Landscape: An HTML table is used to present the detailed competitor data provided by the user (Goal: Compare, Method: HTML/CSS). 3. Cap Table: Two distinct HTML tables are used for a precise representation of the current and future capitalization structure (Goal: Inform, Method: HTML/CSS). 4. Market Growth: A line chart is kept to visually represent the market trajectory mentioned in the text (Goal: Show Change, Library: Chart.js). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFDFB; 
+            color: #1a1a1a;
+        }
+        .text-balance { text-wrap: balance; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
+        }
+        .tab-link {
+            transition: color 0.3s ease, border-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-link.active {
+            color: #047857; /* emerald-600 */
+            border-bottom-color: #047857;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-emerald-800">Investment Briefing: Net Zero Build</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+        <section class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-bold text-emerald-900 mb-4 text-balance">AI-Powered Green Building Certification</h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto text-balance">An analysis of a Seed stage investment opportunity positioned to capture the mandatory sustainability compliance market in Saudi Arabia and the broader MENA region.</p>
+        </section>
+        
+        <div id="tabs-container">
+            <div class="border-b border-gray-200 mb-8">
+                <nav class="-mb-px flex space-x-6 overflow-x-auto" aria-label="Tabs">
+                    <button class="tab-link whitespace-nowrap py-4 px-1 text-sm font-medium text-gray-500 hover:text-emerald-700 active" data-tab="snapshot">Snapshot</button>
+                    <button class="tab-link whitespace-nowrap py-4 px-1 text-sm font-medium text-gray-500 hover:text-emerald-700" data-tab="market">Market Opportunity</button>
+                    <button class="tab-link whitespace-nowrap py-4 px-1 text-sm font-medium text-gray-500 hover:text-emerald-700" data-tab="model">Business Model</button>
+                    <button class="tab-link whitespace-nowrap py-4 px-1 text-sm font-medium text-gray-500 hover:text-emerald-700" data-tab="competition">Competition</button>
+                    <button class="tab-link whitespace-nowrap py-4 px-1 text-sm font-medium text-gray-500 hover:text-emerald-700" data-tab="traction">Traction</button>
+                    <button class="tab-link whitespace-nowrap py-4 px-1 text-sm font-medium text-gray-500 hover:text-emerald-700" data-tab="ask">Funds & Cap Table</button>
+                </nav>
+            </div>
+
+            <div id="tab-content-container">
+                <div id="snapshot" class="tab-content active">
+                    <div class="bg-white p-8 rounded-lg shadow-md border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Company Snapshot</h3>
+                        <table class="w-full text-left">
+                            <tbody>
+                                <tr class="border-b"><td class="py-3 font-semibold text-gray-500 w-1/4">Brief</td><td class="py-3 text-gray-800">AI-native OS for green-building certifications (design → construction → operations).</td></tr>
+                                <tr class="border-b"><td class="py-3 font-semibold text-gray-500">Round Dynamics</td><td class="py-3 text-gray-800"><b>Stage:</b> Seed &nbsp;•&nbsp; <b>Ask:</b> $1M &nbsp;•&nbsp; <b>Valuation:</b> $9M pre-money</td></tr>
+                                <tr class="border-b"><td class="py-3 font-semibold text-gray-500">Revenue Status</td><td class="py-3 text-gray-800">$1.1M paid PoC with NEOM; $2M ARR target by 2026.</td></tr>
+                                <tr class="border-b"><td class="py-3 font-semibold text-gray-500">HQ</td><td class="py-3 text-gray-800">Relocating HQ to Riyadh, Saudi Arabia (origin: Sweden).</td></tr>
+                                <tr><td class="py-3 font-semibold text-gray-500">Year Founded</td><td class="py-3 text-gray-800">2022</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="market" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                         <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Green Building Certification & MENA Market</h3>
+                            <div class="space-y-4 text-gray-700">
+                                <p>Green building certification provides third-party assurance that projects meet sustainability standards—globally via systems like LEED and BREEAM, and locally in Saudi Arabia through Mostadam.</p>
+                                <p>Vision 2030 emphasizes this mandate through the Saudi Green Initiative (SGI), which is focused on combating climate change and improving quality of life.</p>
+                                <p>NEOM translates this vision into action, requiring all projects to comply with strict net-zero carbon, energy, and water standards. To deliver on these requirements, NEOM signed a $1.1m contract with Net Zero Build, leveraging its platform to streamline certification workflows and ensure compliance.</p>
+                                <p class="font-semibold text-gray-800 mt-4">The company is positioned to capture this state-driven demand with an AI-native, multi-certification platform targeting giga-projects.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-gray-700 mb-3 text-center">Saudi Arabia: Certification Surge (2024-2030)</h4>
+                            <div class="chart-container h-80">
+                                <canvas id="marketGrowthChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="model" class="tab-content">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Business Model: Scalable B2B SaaS</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded-lg border">
+                            <h4 class="text-xl font-bold text-emerald-800 mb-3">Real Estate Developers & Investors</h4>
+                            <p class="font-semibold italic text-gray-600 mb-4">Product: Compliance Monitoring Platform</p>
+                            <ul class="space-y-2 text-sm">
+                                <li><b>Pricing:</b> Per-project $700–$1,200/month</li>
+                                <li><b>ACV per project:</b> $8K–$18K/year</li>
+                                <li class="pl-4">New construction: $25K–$72K/project LTV (3-5 years)</li>
+                                <li class="pl-4">Existing buildings: $4.2K–$14.4K/project LTV (0.5-1 years)</li>
+                                <li class="pl-4">Infrastructure: $42K–$108K/project LTV (5+ years)</li>
+                                <li><b>Enterprise Model:</b> Discounted portfolio licensing for 50–1,000+ assets drives high LTV.</li>
+                            </ul>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg border">
+                            <h4 class="text-xl font-bold text-emerald-800 mb-3">Sustainability Consultancies & Contractors</h4>
+                            <p class="font-semibold italic text-gray-600 mb-4">Product: Project Management Platform</p>
+                            <ul class="space-y-2 text-sm">
+                                <li><b>Pricing:</b> User license-based $500–$1,000/month per user</li>
+                                <li><b>ACV per consultancy:</b> $60K–$180K/year (10-30 users per firm)</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <div class="mt-8 bg-emerald-50 p-6 rounded-lg border border-emerald-200">
+                        <h4 class="text-xl font-bold text-center text-emerald-900 mb-4">🔄 Recurring Revenue Drivers</h4>
+                        <ul class="space-y-2 text-emerald-800 list-disc list-inside">
+                            <li><b>Mandatory recertifications</b> every 3–5 years ensure long-term LTV.</li>
+                            <li>Additional recurring revenue from <b>multi-certification needs</b> (LEED + WELL + Mostadam) and portfolio-wide monitoring.</li>
+                            <li>The <b>dual-product model</b> and multi-year contracts enable a predictable, scalable, and compounding revenue engine.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="competition" class="tab-content">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Competitive Landscape</h3>
+                    <div class="overflow-x-auto bg-white p-4 rounded-lg shadow-md border">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="p-3 font-semibold">Company</th>
+                                    <th class="p-3 font-semibold">Description</th>
+                                    <th class="p-3 font-semibold">HQ</th>
+                                    <th class="p-3 font-semibold">Employees</th>
+                                    <th class="p-3 font-semibold">Total Raised</th>
+                                    <th class="p-3 font-semibold">Post Valuation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b bg-emerald-50"><td class="p-3 font-bold text-emerald-800">Net Zero Build</td><td class="p-3">AI-powered platform to streamline and automate sustainable building certification</td><td class="p-3">Stockholm, SE</td><td class="p-3">6</td><td class="p-3">$1.26M</td><td class="p-3">$10.00M</td></tr>
+                                <tr class="border-b"><td class="p-3 font-semibold">Planboo</td><td class="p-3">Nature-based carbon removal tech for biochar production & verification</td><td class="p-3">Stockholm, SE</td><td class="p-3">6</td><td class="p-3">$1.19M</td><td class="p-3">-</td></tr>
+                                <tr class="border-b"><td class="p-3 font-semibold">Openframe</td><td class="p-3">Digital platform integrating PM & building design with certification systems</td><td class="p-3">Copenhagen, DK</td><td class="p-3">10</td><td class="p-3">$1.90M</td><td class="p-3">$6.05M</td></tr>
+                                <tr class="border-b"><td class="p-3 font-semibold">Kvist Solutions</td><td class="p-3">Digital documentation platform for environmental certification of buildings</td><td class="p-3">Oslo, NO</td><td class="p-3">14</td><td class="p-3">$3.58M</td><td class="p-3">$6.92M</td></tr>
+                                <tr class="border-b"><td class="p-3 font-semibold">IES</td><td class="p-3">Integrated virtual building environment modeling tech (multi-sector use)</td><td class="p-3">Glasgow, UK</td><td class="p-3">24,000</td><td class="p-3">-</td><td class="p-3">$133.72M</td></tr>
+                                <tr><td class="p-3 font-semibold">Green Badger</td><td class="p-3">Construction software automating LEED compliance & ESG metrics</td><td class="p-3">Savannah, GA</td><td class="p-3">6</td><td class="p-3">$1.14M</td><td class="p-3">-</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="traction" class="tab-content">
+                     <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Validation & Traction</h3>
+                     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="stat-card p-6 rounded-xl">
+                            <h4 class="font-bold text-emerald-800 text-lg mb-2">NEOM Paid PoC</h4>
+                            <p class="text-3xl font-bold text-gray-800">~$1.1M</p>
+                            <p class="text-sm text-gray-500 mt-1">Active proof of concept</p>
+                        </div>
+                        <div class="stat-card p-6 rounded-xl">
+                            <h4 class="font-bold text-emerald-800 text-lg mb-2">Giga-Project Pipeline</h4>
+                            <p class="text-gray-600 font-medium">Diriyah, NHC, Misk City, Red Sea Global</p>
+                        </div>
+                        <div class="stat-card p-6 rounded-xl">
+                            <h4 class="font-bold text-emerald-800 text-lg mb-2">Industry Validation</h4>
+                            <p class="text-gray-600 font-medium">Winner, TONOMUS Venture Studio PropTech Competition</p>
+                        </div>
+                        <div class="stat-card p-6 rounded-xl">
+                            <h4 class="font-bold text-emerald-800 text-lg mb-2">World-Class Team</h4>
+                            <p class="text-gray-600 font-medium">Ex-NREP ($20B AUM), 10+ yrs AI/infra exp, NEOM advisors</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ask" class="tab-content">
+                     <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Use of Funds</h3>
+                            <div class="chart-container h-80">
+                                <canvas id="fundsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                             <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Current Cap Table</h3>
+                                <div class="overflow-x-auto bg-white p-2 rounded-lg shadow-md border">
+                                    <table class="w-full text-sm text-left">
+                                        <thead class="bg-gray-50">
+                                            <tr><th class="p-3 font-semibold">Name</th><th class="p-3 font-semibold">Role</th><th class="p-3 font-semibold">Ordinary Shares</th><th class="p-3 font-semibold">% Fully Diluted</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b"><td class="p-3">Kristijan Jordanov</td><td class="p-3">Founder</td><td class="p-3">8,750,000</td><td class="p-3">87.47%</td></tr>
+                                            <tr class="border-b"><td class="p-3">Ludvig Klasman</td><td class="p-3">Founder</td><td class="p-3">1,250,000</td><td class="p-3">12.50%</td></tr>
+                                            <tr><td class="p-3">Sebastian Bond</td><td class="p-3">Advisor</td><td class="p-3">3,000 + 47,000 Warrant</td><td class="p-3">0.50% (fully vested)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">SAFE & Warrant (Not Yet Exercised)</h3>
+                                 <div class="overflow-x-auto bg-white p-2 rounded-lg shadow-md border">
+                                    <table class="w-full text-sm text-left">
+                                        <thead class="bg-gray-50">
+                                            <tr><th class="p-3 font-semibold">Investor</th><th class="p-3 font-semibold">Type</th><th class="p-3 font-semibold">Warrant for Ordinary Shares</th><th class="p-3 font-semibold">% Fully Diluted</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b"><td class="p-3">Norrsken Stockholm</td><td class="p-3">SAFE</td><td class="p-3">542,885</td><td class="p-3">5.42% (at next round)</td></tr>
+                                            <tr><td class="p-3">TONOMUS</td><td class="p-3">Warrant option</td><td class="p-3">1,110,210</td><td class="p-3">9.99% (when exercised)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h3 class="text-xl font-bold">Confidential Investor Briefing Material</h3>
+            <p class="mt-4 text-sm text-gray-400">Net Zero Build | Riyadh, Saudi Arabia</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.tab-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-tab');
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            const marketGrowthCtx = document.getElementById('marketGrowthChart')?.getContext('2d');
+            if (marketGrowthCtx) {
+                new Chart(marketGrowthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2024', '2026', '2028', '2030'],
+                        datasets: [{
+                            label: 'Annual Certifications',
+                            data: [2000, 3500, 5500, 8000],
+                            borderColor: '#047857',
+                            backgroundColor: 'rgba(4, 120, 87, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `~${context.parsed.y.toLocaleString()} certs/year`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return (value / 1000) + 'k';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const fundsCtx = document.getElementById('fundsChart')?.getContext('2d');
+            if (fundsCtx) {
+                new Chart(fundsCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            'Product Scaling & AI/Agentic R&D',
+                            'GCC Business Development & Hires',
+                            'Core Team & Runway Extension'
+                        ],
+                        datasets: [{
+                            label: 'Use of Funds',
+                            data: [40, 35, 25],
+                            backgroundColor: [
+                                '#065f46',
+                                '#047857',
+                                '#34d399'
+                            ],
+                            borderColor: '#FDFDFB',
+                            borderWidth: 4,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    padding: 20,
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed + '%';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
